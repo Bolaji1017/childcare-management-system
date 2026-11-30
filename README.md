@@ -26,11 +26,13 @@ homeroom assignments for a childcare center.
 6. Open `http://localhost:8080/childcare-app/` (or without `:8080` if Apache uses port 80).
 
 ## Test accounts
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | carter@example.com | (the demo password you set) |
-| Staff | lopez@example.com | (the demo password you set) |
-| Parent | denise.johnson@example.com | (the demo password you set) |
+All sample accounts use the demo password `Test1234!` (for local testing only).
+
+| Role | Email |
+|------|-------|
+| Admin | carter@example.com |
+| Staff | lopez@example.com |
+| Parent | denise.johnson@example.com |
 
 Passwords are stored as hashes. Create demo hashes with PHP's `password_hash()` and save them in
 the `password_hash` column of `staff` and `parent`.
