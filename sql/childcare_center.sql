@@ -163,3 +163,25 @@ ALTER TABLE parent
 UPDATE staff  SET password_hash = '$2y$10$zxaxd3N61Y6znlUtmJuQs.vLp4bLWxiPrQfw3J3DNCAgl4AQ.e4cu', role = 'admin' WHERE staff_id = 1;
 UPDATE staff  SET password_hash = '$2y$10$zxaxd3N61Y6znlUtmJuQs.vLp4bLWxiPrQfw3J3DNCAgl4AQ.e4cu' WHERE staff_id = 2;
 UPDATE parent SET password_hash = '$2y$10$zxaxd3N61Y6znlUtmJuQs.vLp4bLWxiPrQfw3J3DNCAgl4AQ.e4cu' WHERE parent_id = 1;
+
+ALTER TABLE enrollment MODIFY enrollment_id INT NOT NULL AUTO_INCREMENT;
+
+SELECT * FROM parent_child;
+SELECT parent_id, name, email FROM parent;
+SELECT table_name, GROUP_CONCAT(column_name ORDER BY ordinal_position) AS columns_in_table
+FROM information_schema.columns
+WHERE table_schema = 'childcare_center'
+GROUP BY table_name;
+SELECT * FROM parent_child;
+
+SELECT c.child_id, c.name, pc.parent_id
+FROM parent_child pc
+JOIN child c ON c.child_id = pc.child_id
+WHERE pc.parent_id = 1;
+
+SELECT parent_id, name, email FROM parent;
+SET FOREIGN_KEY_CHECKS = 0;
+ALTER TABLE invoices MODIFY invoice_id INT NOT NULL AUTO_INCREMENT;
+SET FOREIGN_KEY_CHECKS = 1;
+
+ALTER TABLE payments MODIFY payment_id INT NOT NULL AUTO_INCREMENT;
